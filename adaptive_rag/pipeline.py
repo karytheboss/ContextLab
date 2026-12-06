@@ -15,7 +15,23 @@ import numpy as np
 # This is a PyTorch-only project. Avoid importing an unrelated local Keras 3 install.
 os.environ.setdefault("USE_TF", "0")
 
-ARTIFACTS = Path("artifacts")
+# Paths resolve from the repository root, not the process's working directory (R10).
+# CONTEXTLAB_ARTIFACTS overrides the artifacts directory; a relative value is taken
+# relative to PROJECT_ROOT. Unset (the default), it is PROJECT_ROOT / "artifacts".
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ARTIFACTS_ENV_VAR = "CONTEXTLAB_ARTIFACTS"
+
+
+def resolve_artifacts_dir(env: dict[str, str] | None = None) -> Path:
+    """Return the absolute artifacts directory, independent of the current working directory."""
+    value = (os.environ if env is None else env).get(ARTIFACTS_ENV_VAR, "").strip()
+    if not value:
+        return PROJECT_ROOT / "artifacts"
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else PROJECT_ROOT / path
+
+
+ARTIFACTS = resolve_artifacts_dir()
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 FEATURES = ["similarity", "bm25", "length", "overlap", "rank", "redundancy"]
 
