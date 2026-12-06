@@ -1,0 +1,67 @@
+{
+  "conditions": {
+    "fixed_top_3": [
+      {
+        "query_id": "5a7d0db955429909bec76924",
+        "prediction": "The Dutch-Belgian television series \"Het Huis Anubis\" first aired in 2009.",
+        "em": 0.0,
+        "f1": 0.0,
+        "context_tokens": 129,
+        "latency_sec": 28.774344999997993
+      }
+    ],
+    "fixed_top_8": [
+      {
+        "query_id": "5a7d0db955429909bec76924",
+        "prediction": "The Dutch-Belgian television series \"House of Anubis\" first aired in 2009.",
+        "em": 0.0,
+        "f1": 0.0,
+        "context_tokens": 319,
+        "latency_sec": 60.87355599999864
+      }
+    ],
+    "adaptive": [
+      {
+        "query_id": "5a7d0db955429909bec76924",
+        "prediction": "The Dutch-Belgian television series \"House of Anubis\" first aired in 2009.",
+        "em": 0.0,
+        "f1": 0.0,
+        "context_tokens": 298,
+        "latency_sec": 46.57628969999496
+      }
+    ]
+  },
+  "retrieval_metrics": [
+    {
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_15": 1.0,
+      "ndcg_at_15": 0.7977228895450265
+    }
+  ],
+  "summary": [
+    {
+      "condition": "fixed_top_3",
+      "queries": 1,
+      "EM": 0.0,
+      "F1": 0.0,
+      "avg_context_tokens": 129.0,
+      "avg_latency_sec": 28.774344999997993
+    },
+    {
+      "condition": "fixed_top_8",
+      "queries": 1,
+      "EM": 0.0,
+      "F1": 0.0,
+      "avg_context_tokens": 319.0,
+      "avg_latency_sec": 60.87355599999864
+    },
+    {
+      "condition": "adaptive",
+      "queries": 1,
+      "EM": 0.0,
+      "F1": 0.0,
+      "avg_context_tokens": 298.0,
+      "avg_latency_sec": 46.57628969999496
+    }
+  ]
+}

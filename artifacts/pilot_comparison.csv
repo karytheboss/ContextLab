@@ -1,0 +1,4 @@
+condition,queries,EM,F1,avg_context_tokens,avg_latency_sec
+fixed_top_3,1,0.0,0.0,129.0,28.774344999997993
+fixed_top_8,1,0.0,0.0,319.0,60.87355599999864
+adaptive,1,0.0,0.0,298.0,46.57628969999496
