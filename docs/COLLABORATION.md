@@ -2,10 +2,11 @@
 
 Goal: two developers can alternate on ContextLab without access to any earlier Claude conversation. All state lives in the repo.
 
-## 1. Branching strategy (proposal — see DECISIONS D-006)
-- Integration branch: `main` (**to be created/confirmed by the owner**; the remote currently shows only `setup/phase-0-audit` [verified]).
+## 1. Branching strategy (see DECISIONS D-011, which supersedes D-006)
+- Integration branch: `main` (exists on origin; confirmed by the owner, D-011).
+- Current branch state [verified via `git ls-remote`]: `main` = `d0d5d23` (code import only; no docs or tests yet); `setup/phase-0-audit` = `3465a0c` (Phase 0 docs); `test/baseline-reproducibility` contains Phase 0 **and** Milestone 1 (tests, dev requirements, updated docs). Nothing has been merged into `main` yet; the first PR is opened only when the owner asks.
 - No direct commits to `main`. Work happens on short-lived branches off `main`, merged by PR.
-- `setup/phase-0-audit` is preserved as the audit record; it is merged first (documentation only).
+- `setup/phase-0-audit` is preserved as the audit record. Its content is already contained in `test/baseline-reproducibility`, which will be the first branch proposed for merge into `main` (when the owner asks; D-010, D-011).
 
 ## 2. Branch naming
 `<type>/<short-slug>` — types: `feat/`, `fix/`, `exp/` (experiments), `docs/`, `chore/`, `test/`. Examples: `test/pure-function-tests`, `exp/label-variants`, `fix/artifacts-path`. Keep one concern per branch. Claude sessions may be given a prescribed branch; do not push elsewhere.

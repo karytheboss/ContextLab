@@ -43,3 +43,9 @@ Decision: `pytest` lives in `requirements-dev.txt` (`pytest>=8,<10`), installed 
 ## D-010 — Milestone 1 branch base (Accepted, 2026-12-06)
 Context: `origin/main` was at `d0d5d23` and did not contain the Phase 0 docs [verified: `git ls-remote`]. Decision (owner): `test/baseline-reproducibility` is based on `setup/phase-0-audit` (`3465a0c`); nothing merged into `main`.
 Consequence: when `setup/phase-0-audit` is merged to `main`, this branch merges/rebases cleanly (it only adds files plus doc edits on top).
+
+## D-011 — `main` confirmed as the integration branch (Accepted, 2026-12-06; supersedes D-006)
+Context: D-006 was written when `main` was not visible in this environment. `origin/main` exists (at `d0d5d23`, the code import, without docs or tests) [verified: `git ls-remote --heads origin`].
+Decision (owner): `main` is the integration branch. Branching, naming and PR rules in `COLLABORATION.md` apply with `main` as the base. D-006's remaining content (feature-branch model) stands; only its open question about the integration branch is resolved.
+State: `test/baseline-reproducibility` (head `bb85588` at the time of this decision, plus this docs sync) contains Phase 0 and Milestone 1. No merge has happened. D-010 (why Milestone 1 was based on `setup/phase-0-audit`) is preserved unchanged as historical record.
+Consequence: the first PR into `main` will come from `test/baseline-reproducibility` and bring Phase 0 and Milestone 1 together, when the owner requests it.
