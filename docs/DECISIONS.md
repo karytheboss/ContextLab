@@ -36,3 +36,10 @@ Decision pending: pin 3.11 or 3.12 for development after a smoke test (roadmap R
 2. Who owns the Colab/GPU budget; where do large artifacts live (Drive folder, GitHub Release)?
 3. Is the "75-question Colab GPU result" available from the original author's Drive (`AI_Memory_RAG_results`)? If yes, commit its JSON/CSV as the provenance for the UI numbers.
 4. Target venue/timeline for the research direction.
+
+## D-009 — Development-only dependencies in `requirements-dev.txt` (Accepted, 2026-12-06; owner-authorized in Milestone 1)
+Decision: `pytest` lives in `requirements-dev.txt` (`pytest>=8,<10`), installed on top of the unchanged `requirements.txt`. Tests must be offline (no network, no model downloads, no GPU) and never write to `artifacts/`.
+
+## D-010 — Milestone 1 branch base (Accepted, 2026-12-06)
+Context: `origin/main` was at `d0d5d23` and did not contain the Phase 0 docs [verified: `git ls-remote`]. Decision (owner): `test/baseline-reproducibility` is based on `setup/phase-0-audit` (`3465a0c`); nothing merged into `main`.
+Consequence: when `setup/phase-0-audit` is merged to `main`, this branch merges/rebases cleanly (it only adds files plus doc edits on top).

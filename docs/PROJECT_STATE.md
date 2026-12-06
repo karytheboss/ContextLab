@@ -1,12 +1,13 @@
 # PROJECT_STATE
 
-Last updated: 2026-12-06 (Phase 0). Branch: `setup/phase-0-audit`.
+Last updated: 2026-12-06 (Milestone 1). Branch: `test/baseline-reproducibility` (based on `setup/phase-0-audit` @ `3465a0c`; `main` still lacks the Phase 0 docs).
 
 Legend: **[V-code]** read from source; **[V-artifact]** computed from committed artifact files; **[V-run]** produced by actually running code (none so far); **[U]** unverified assumption.
 
 ## 1. Status summary
-- Phase 0 audit complete; documentation set created. No application code was modified.
-- No code has been executed in this environment. There are **no [V-run] facts**.
+- Phase 0 audit complete; documentation set created and pushed (`3465a0c`). No application code has been modified.
+- **Milestone 1 (reproducible baseline) done on CPU:** a clean Python 3.11.18 venv installs `requirements.txt` unchanged, all modules import, and 42 pytest tests pass (§6). These are the first **[V-run]** facts.
+- Still not run: phases 1–5, model downloads, GPU, FAISS regeneration, the API with real artifacts, the UI build.
 - Implementation of the research direction has not started.
 
 ## 2. What exists
@@ -52,19 +53,19 @@ Details and fixes are in `docs/REPRODUCIBILITY_ROADMAP.md`. Verified = confirmed
 | R3 | Weak-label leakage / noise: answer-substring labels (see 31.8% above) | V-code, V-artifact |
 | R4 | Baselines are not token-matched (≈127 / 335 / 299 tokens as reported); adaptive context is ordered by utility, fixed by retrieval rank | V-code; token values from unreproduced UI constants |
 | R5 | Feature extraction duplicated in `pipeline.phase2`, `service.answer_query`, `service.compare_query` | V-code |
-| R6 | Dataset partition: only query-level split verified by artifact; the chunk corpus is global, so test-query retrieval can surface chunks from train-query documents; no documented policy | V-code, V-artifact |
-| R7 | No Python tests | V-artifact (none in tree) |
+| R6 | Dataset partition: query-level split verified by artifact **and [V-run] regenerates exactly from `split_queries`** (test `test_committed_splits_match_split_queries`); the chunk corpus is global, so test-query retrieval can surface chunks from train-query documents; no documented policy | V-code, V-artifact |
+| R7 | ~~No Python tests~~ → 42 offline tests added in Milestone 1 (pure functions + artifact consistency). Still missing: feature-extraction golden test (needs R5), service/API tests | V-run |
 | R8 | No confidence intervals / significance tests; n=75 | V-code |
 | R9 | Experiment configs are CLI defaults and constants in code; no config files, seeds only for the split and XGBoost | V-code |
 | R10 | CWD-relative `artifacts/` path | V-code |
-| R11 | `requirements.txt` omits `torch`, `pydantic` (transitive; `datasets` loading of HotpotQA on `datasets>=3,<5`) | V-code / **U** for whether loading works |
+| R11 | `requirements.txt` omits `torch`, `pydantic` (both arrive transitively: torch 2.15.0, pydantic 2.14.4 [V-run]). **Install and imports verified on 3.11.18 [V-run]**. Whether `datasets` 4.8.5 can still load HotpotQA is **[U]** (no download allowed in M1) | V-run / **U** |
 | R12 | Phi-3 + `transformers<4.56`, fp16 on CPU, ~137 s/query (README claim) | **U** (README claim, not reproduced) |
 | R13 | Validation set is used as XGBoost `eval_set` but never for selection; test set untouched | V-code |
 | R14 | Base bundle `adaptive_rag_colab_bundle.zip` absent; packaging script fails without it; README and notebook name different bundles | V-code |
 | R15 | Hosting leftovers (`.openai/`, `AGENTS.md`, `design-qa.md`, `allowedHosts: terminal.local`) | V-code |
 
 ## 4. Not verified at runtime (all of the following are [U])
-- That `pip install -r requirements.txt` succeeds on Python 3.11/3.12 (README target) or this container's Python 3.13.
+- That the install works on Python 3.12 or 3.13 (3.11.18 verified in §6).
 - That phase 1 can download/load HotpotQA with the pinned `datasets` range.
 - That phase 1 reproduces the committed artifacts byte-for-byte or numerically.
 - That the committed `utility_xgb.json` equals what phase 3 would retrain.
@@ -73,3 +74,12 @@ Details and fixes are in `docs/REPRODUCIBILITY_ROADMAP.md`. Verified = confirmed
 
 ## 5. Blockers
 See `docs/HANDOFF.md`.
+
+## 6. Milestone 1 results (all [V-run], 2026-12-06, CPU container, no GPU)
+- **Environment**: `uv venv --python 3.11` → CPython 3.11.18; `uv pip install -r requirements.txt` (unchanged file) succeeded in ~56 s with no conflicts; `uv` was used instead of `pip` (resolver differs; a pip-based check is still **[U]**). `pytest 9.2.0` added separately from `requirements-dev.txt`. Full freeze: `docs/environment/freeze-py311-2026-12-06.txt` (pytest excluded).
+- **Key resolved versions**: numpy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, xgboost 3.2.0, faiss-cpu 1.16.1, rank-bm25 0.2.2, sentence-transformers 5.7.0, transformers 4.55.4, datasets 4.8.5, accelerate 1.16.0, torch 2.15.0+cu132 (CUDA wheel installed; no GPU present), fastapi 0.165.2, uvicorn 0.55.0, pydantic 2.14.4.
+- **Smoke tests** (offline, `HF_HUB_OFFLINE=1`): all 13 runtime packages import; `adaptive_rag.{pipeline,cli,service,api}` import; `python -m adaptive_rag --help` works; `GET /health` via TestClient returns 200 with `retrieval_artifacts_ready: false, ui_ready: false` (as expected: no FAISS index, no UI build); committed `utility_xgb.json` loads (6 features) and `predict_proba` runs.
+- **Warning seen**: Starlette deprecation notice about `httpx` in `TestClient` (harmless; test client only).
+- **Tests**: `tests/` → `42 passed in ~1.5 s`, no network, no model downloads. Unit tests cover `normalize_answer`, `answer_scores`, `adaptive_select`, `split_queries`, `make_chunks`. Artifact tests confirm: 500 examples, 20,090 chunks, 500×15 candidates, 7,500 labeled rows, 1,235 positives (842 supporting-fact, 393 answer-match-only), split 350/75/75, disjoint, covering all 500 ids and identical to `split_queries` output; adaptive selection covers exactly the 75 test ids with sizes 6–9, mean 6.467; `utility_metrics.json` supports (155 / 970) match the validation split; every label matches the v0 rule.
+- **New v0 quirk found**: `normalize_answer` removes articles before punctuation, so "U.S.A." normalizes to "u s" (the `a` is dropped). Not changed; pinned by a test. It affects EM/F1 for such answers.
+- **Not covered by tests** (by design): feature extraction (R5 golden test needs retrieval vectors → needs FAISS/model), `phase1–5`, `service.py`, API endpoints beyond `/health`.

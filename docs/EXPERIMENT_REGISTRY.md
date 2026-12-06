@@ -36,10 +36,20 @@ One entry per run, append-only. A result counts as verified only if a run entry 
 - Provenance: numbers exist only as constants in `demo-ui/src/App.jsx` (F1 0.143 / 0.169 / 0.161; avg tokens 127 / 335 / 299; EM 0.0133 / 0.0267 / 0.0133; latency ≈ 1.1–1.3 s) and in README/notebook prose. The source `comparison.csv` / `generation_results.json` are **not in the repo**.
 - Status: **unverified**. Do not cite as a result. Resolve by (a) obtaining the original Drive outputs (`AI_Memory_RAG_results`), or (b) rerunning phase 5 (ROADMAP R2, needs approval + GPU). Whichever occurs becomes a new EXP entry.
 
+### EXP-007 — Milestone 1: environment install, smoke tests, unit and artifact tests
+- Date / branch / base: 2026-12-06, `test/baseline-reproducibility`, from `setup/phase-0-audit` @ `3465a0c`.
+- Purpose: roadmap R11 (install), R7 (tests), part of R6 (split regeneration). No hypothesis (infrastructure).
+- Commands: `uv venv --python 3.11`; `uv pip install -r requirements.txt`; `uv pip install pytest` (now `requirements-dev.txt`); `HF_HUB_OFFLINE=1 python -m pytest -q`.
+- Environment: Linux container, CPU only, CPython 3.11.18, versions in `docs/environment/freeze-py311-2026-12-06.txt`.
+- Inputs: committed `artifacts/*.json` (unmodified; `git status` clean for tracked files).
+- Outputs: 42 passed in ~1.5 s (two runs). No artifacts written.
+- Status: complete. Verified by: same agent, two runs; not yet independently rerun by the second developer.
+- Limits: `uv`, not `pip`; Python 3.11 only; no dataset or model download attempted; says nothing about whether phases 1–3 regenerate the artifacts (EXP-003).
+
 ## Planned
 | ID | Title | Depends on | Cost |
 |---|---|---|---|
-| EXP-003 | Regenerate FAISS + candidates; compare to EXP-000 (ROADMAP R1) | R10, R11 smoke test | CPU, long first run (downloads, embeds 20k chunks) |
+| EXP-003 | Regenerate FAISS + candidates; compare to EXP-000 (ROADMAP R1) | R10; R11 install done (EXP-007) | CPU, long first run (downloads, embeds 20k chunks) |
 | EXP-004 | Label-quality audit: supporting-only vs answer-string labels (R3) | EXP-003 | CPU, minutes |
 | EXP-005 | Retrieval-only comparison, token-matched (R4) | R5, EXP-004 | CPU |
 | EXP-006 | Phase 5 rerun with bootstrap CIs (R2, R8) | approval, GPU | GPU |
