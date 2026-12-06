@@ -1,11 +1,11 @@
 # HANDOFF
 
-Last updated: 2026-12-06 · Branch: `fix/artifact-path-resolution` (from `main` @ `ee1772b`). **Uncommitted.**
+Last updated: 2026-12-06 · Branch: `fix/artifact-path-resolution` (from `main` @ `ee1772b`), pushed; PR into `main` open for owner review.
 
 ## Verified repository state
 - `origin/main` @ `ee1772b` ("ContextLab: Phase 0 audit and reproducible baseline") is a squash of `test/baseline-reproducibility` (`c5dd18e`); `git diff origin/test/baseline-reproducibility origin/main` is empty [verified]. Phase 0 docs and Milestone 1 are therefore on `main`.
 - `origin/setup/phase-0-audit` (`3465a0c`) and `origin/test/baseline-reproducibility` (`c5dd18e`) are unchanged and now redundant; not deleted.
-- `fix/artifact-path-resolution` was created from a clean `main`. Its working tree holds the R10 change below. Nothing committed, pushed, or opened as a PR.
+- `fix/artifact-path-resolution` was created from a clean `main`. R10 is commit `ee78d7c` (plus this docs sync), pushed to `origin/fix/artifact-path-resolution`, with a PR into `main`. Not merged.
 
 ## What this branch does (R10, D-012)
 - Root cause: `pipeline.ARTIFACTS = Path("artifacts")` and a separate `Path("artifacts")` in `api.health()` resolved against the process CWD. From any other directory, phases 1–5 and the service would read/write `<cwd>/artifacts`, and `/health` checked the wrong place.
@@ -26,7 +26,7 @@ HF_HUB_OFFLINE=1 python -m pytest -q          # expect: 54 passed
 ```
 
 ## Awaiting
-Owner review of this diff, then approval to commit, push, and open a PR into `main`.
+Owner review and merge of the R10 PR into `main` (squash-merge per COLLABORATION §4).
 
 ## Exact next task (needs approval)
 **Milestone 2 — Regenerate baseline retrieval artifacts (R1 + R6 audit)**, on a new branch from `main` after this one merges:

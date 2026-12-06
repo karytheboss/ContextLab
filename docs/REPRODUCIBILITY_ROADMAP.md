@@ -76,7 +76,7 @@ Prioritized plan. **Nothing here is implemented or authorized yet.** Each item n
 
 ## R10 — CWD-relative artifacts path (also found in audit)
 - **Correction**: resolve from repo root or `CONTEXTLAB_ARTIFACTS` env var, default unchanged. **Files**: `pipeline.py`, `api.py`. **Acceptance**: commands work from any directory.
-- **Status (2026-12-06)**: implemented on `fix/artifact-path-resolution` (uncommitted); `tests/test_path_resolution.py`. See D-012.
+- **Status (2026-12-06)**: implemented on `fix/artifact-path-resolution` (PR open); `tests/test_path_resolution.py`. See D-012.
 
 ## R11 — Environment smoke test
 - **Evidence**: `torch` and `pydantic` implicit; Python 3.13.18 in this container vs README 3.11/3.12; HotpotQA loading under `datasets>=3,<5` unverified [U].

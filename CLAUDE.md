@@ -44,4 +44,4 @@ These commands were read from the code. They have NOT been executed in this clou
 10. **End every session** by updating `docs/HANDOFF.md` (exact next task) and, if facts changed, `docs/PROJECT_STATE.md`.
 
 ## Current phase
-Phase 0 and Milestone 1 are merged into `main` (`ee1772b`). R10 (CWD-independent artifact paths) is on branch `fix/artifact-path-resolution`, uncommitted at last handoff. The research implementation has not started. The next task is in `docs/HANDOFF.md`.
+Phase 0 and Milestone 1 are merged into `main` (`ee1772b`). R10 (CWD-independent artifact paths) is on branch `fix/artifact-path-resolution` (PR into `main`, not yet merged). The research implementation has not started. The next task is in `docs/HANDOFF.md`.

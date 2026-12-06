@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2026-12-06 (R10 path fix). Phase 0 + Milestone 1 are on `main` @ `ee1772b` (squash of `test/baseline-reproducibility`; trees identical [verified: `git diff`]). R10 work is on `fix/artifact-path-resolution`, uncommitted.
+Last updated: 2026-12-06 (R10 path fix). Phase 0 + Milestone 1 are on `main` @ `ee1772b` (squash of `test/baseline-reproducibility`; trees identical [verified: `git diff`]). R10 work is on `fix/artifact-path-resolution` (pushed, PR open).
 
 Legend: **[V-code]** read from source; **[V-artifact]** computed from committed artifact files; **[V-run]** produced by actually running code (none so far); **[U]** unverified assumption.
 
@@ -57,7 +57,7 @@ Details and fixes are in `docs/REPRODUCIBILITY_ROADMAP.md`. Verified = confirmed
 | R7 | ~~No Python tests~~ → 42 offline tests added in Milestone 1 (pure functions + artifact consistency), 54 after R10. Still missing: feature-extraction golden test (needs R5), service/API tests | V-run |
 | R8 | No confidence intervals / significance tests; n=75 | V-code |
 | R9 | Experiment configs are CLI defaults and constants in code; no config files, seeds only for the split and XGBoost | V-code |
-| R10 | ~~CWD-relative `artifacts/` path~~ → fixed on `fix/artifact-path-resolution` (uncommitted): `pipeline.ARTIFACTS` resolves from the repo root or `CONTEXTLAB_ARTIFACTS`; `/health` uses it. 12 regression tests run from the repo root and from a temp dir | V-run |
+| R10 | ~~CWD-relative `artifacts/` path~~ → fixed on `fix/artifact-path-resolution` (PR open): `pipeline.ARTIFACTS` resolves from the repo root or `CONTEXTLAB_ARTIFACTS`; `/health` uses it. 12 regression tests run from the repo root and from a temp dir | V-run |
 | R11 | `requirements.txt` omits `torch`, `pydantic` (both arrive transitively: torch 2.15.0, pydantic 2.14.4 [V-run]). **Install and imports verified on 3.11.18 [V-run]**. Whether `datasets` 4.8.5 can still load HotpotQA is **[U]** (no download allowed in M1) | V-run / **U** |
 | R12 | Phi-3 + `transformers<4.56`, fp16 on CPU, ~137 s/query (README claim) | **U** (README claim, not reproduced) |
 | R13 | Validation set is used as XGBoost `eval_set` but never for selection; test set untouched | V-code |
