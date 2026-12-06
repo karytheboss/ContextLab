@@ -21,7 +21,7 @@ ContextLab is a small HotpotQA retrieval-augmented generation (RAG) experiment. 
 - `notebooks/phase5_google_colab.ipynb`, `scripts/package_colab_demo.py` — Colab GPU run and bundling.
 - `docs/` — project memory (this documentation set).
 
-## Commands (all from the repo root; paths are CWD-relative)
+## Commands (artifact paths resolve from the repo root, see R10; `CONTEXTLAB_ARTIFACTS` overrides)
 ```bash
 python -m adaptive_rag phase1 --limit 500   # needs network + HF datasets; slow on CPU
 python -m adaptive_rag phase2 && python -m adaptive_rag phase3 && python -m adaptive_rag phase4
@@ -44,4 +44,4 @@ These commands were read from the code. They have NOT been executed in this clou
 10. **End every session** by updating `docs/HANDOFF.md` (exact next task) and, if facts changed, `docs/PROJECT_STATE.md`.
 
 ## Current phase
-Phase 0 (audit + documentation), branch `setup/phase-0-audit`. Implementation has not started. The next task is in `docs/HANDOFF.md`.
+Phase 0 and Milestone 1 are merged into `main` (`ee1772b`). R10 (CWD-independent artifact paths) is on branch `fix/artifact-path-resolution`, uncommitted at last handoff. The research implementation has not started. The next task is in `docs/HANDOFF.md`.

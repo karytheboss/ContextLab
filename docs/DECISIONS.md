@@ -49,3 +49,8 @@ Context: D-006 was written when `main` was not visible in this environment. `ori
 Decision (owner): `main` is the integration branch. Branching, naming and PR rules in `COLLABORATION.md` apply with `main` as the base. D-006's remaining content (feature-branch model) stands; only its open question about the integration branch is resolved.
 State: `test/baseline-reproducibility` (head `bb85588` at the time of this decision, plus this docs sync) contains Phase 0 and Milestone 1. No merge has happened. D-010 (why Milestone 1 was based on `setup/phase-0-audit`) is preserved unchanged as historical record.
 Consequence: the first PR into `main` will come from `test/baseline-reproducibility` and bring Phase 0 and Milestone 1 together, when the owner requests it.
+
+## D-012 — Artifact directory resolution (Accepted, 2026-12-06; owner-requested R10 task)
+Context: `pipeline.ARTIFACTS = Path("artifacts")` and `/health`'s own `Path("artifacts")` resolved against the process CWD, so running from any directory other than the repo root read or wrote the wrong place (R10).
+Decision: `pipeline.PROJECT_ROOT = Path(__file__).resolve().parents[1]`. `pipeline.ARTIFACTS` is `$CONTEXTLAB_ARTIFACTS` if set and non-blank (`~` expanded; a relative value is taken relative to `PROJECT_ROOT`, never the CWD), else `PROJECT_ROOT / "artifacts"`. It is resolved once at import; every consumer (`pipeline`, `service`, `api./health`) uses `pipeline.ARTIFACTS`. No dependency change.
+Consequences: from the repo root, default behaviour is unchanged. The override is the hook for D-005 run directories. Callers that change the env var after import must set `pipeline.ARTIFACTS` themselves (`service.load_retrieval_stack` is `lru_cache`d).

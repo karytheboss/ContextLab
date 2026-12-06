@@ -59,7 +59,9 @@ def evaluate_five() -> dict:
 
 @app.get("/health")
 def health() -> dict:
-    artifact_dir = Path("artifacts")
+    from . import pipeline
+
+    artifact_dir = pipeline.ARTIFACTS
     ready = all((artifact_dir / name).exists() for name in ("hotpot.faiss", "chunks.json", "utility_xgb.json"))
     return {"status": "ok", "retrieval_artifacts_ready": ready, "ui_ready": DEMO_DIR.exists()}
 

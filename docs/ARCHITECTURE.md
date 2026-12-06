@@ -15,7 +15,7 @@ phase5: Phi-3 generation x 3 conditions (test only) ----------->  generation_res
 ```
 
 ## 2. Modules
-**`adaptive_rag/pipeline.py`** — all offline phases. Constants: `ARTIFACTS=Path("artifacts")` (CWD-relative), `MODEL_NAME`, `FEATURES = [similarity, bm25, length, overlap, rank, redundancy]`. Functions: `load_examples`, `make_chunks`, `phase1..phase5`, `split_queries`, `adaptive_select`, `normalize_answer`, `answer_scores`, `read_json`.
+**`adaptive_rag/pipeline.py`** — all offline phases. Constants: `PROJECT_ROOT` (repo root, from `__file__`), `ARTIFACTS = resolve_artifacts_dir()` (`$CONTEXTLAB_ARTIFACTS`, relative values taken from `PROJECT_ROOT`; default `PROJECT_ROOT/artifacts`; resolved once at import; R10), `MODEL_NAME`, `FEATURES = [similarity, bm25, length, overlap, rank, redundancy]`. Functions: `load_examples`, `make_chunks`, `phase1..phase5`, `split_queries`, `adaptive_select`, `normalize_answer`, `answer_scores`, `read_json`.
 
 **`adaptive_rag/service.py`** — online path. `load_retrieval_stack` (cached: encoder, FAISS index, chunks, XGB model; raises `FileNotFoundError` if `hotpot.faiss`/`chunks.json`/`utility_xgb.json` missing), `load_generator` (cached Phi-3), `answer_query` (adaptive only), `compare_query` (three strategies, one retrieval pass), `evaluate_five` (first five test queries).
 

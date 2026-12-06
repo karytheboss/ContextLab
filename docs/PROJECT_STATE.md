@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2026-12-06 (Milestone 1). Branch: `test/baseline-reproducibility` (based on `setup/phase-0-audit` @ `3465a0c`; `main` still lacks the Phase 0 docs).
+Last updated: 2026-12-06 (R10 path fix). Phase 0 + Milestone 1 are on `main` @ `ee1772b` (squash of `test/baseline-reproducibility`; trees identical [verified: `git diff`]). R10 work is on `fix/artifact-path-resolution`, uncommitted.
 
 Legend: **[V-code]** read from source; **[V-artifact]** computed from committed artifact files; **[V-run]** produced by actually running code (none so far); **[U]** unverified assumption.
 
@@ -54,10 +54,10 @@ Details and fixes are in `docs/REPRODUCIBILITY_ROADMAP.md`. Verified = confirmed
 | R4 | Baselines are not token-matched (≈127 / 335 / 299 tokens as reported); adaptive context is ordered by utility, fixed by retrieval rank | V-code; token values from unreproduced UI constants |
 | R5 | Feature extraction duplicated in `pipeline.phase2`, `service.answer_query`, `service.compare_query` | V-code |
 | R6 | Dataset partition: query-level split verified by artifact **and [V-run] regenerates exactly from `split_queries`** (test `test_committed_splits_match_split_queries`); the chunk corpus is global, so test-query retrieval can surface chunks from train-query documents; no documented policy | V-code, V-artifact |
-| R7 | ~~No Python tests~~ → 42 offline tests added in Milestone 1 (pure functions + artifact consistency). Still missing: feature-extraction golden test (needs R5), service/API tests | V-run |
+| R7 | ~~No Python tests~~ → 42 offline tests added in Milestone 1 (pure functions + artifact consistency), 54 after R10. Still missing: feature-extraction golden test (needs R5), service/API tests | V-run |
 | R8 | No confidence intervals / significance tests; n=75 | V-code |
 | R9 | Experiment configs are CLI defaults and constants in code; no config files, seeds only for the split and XGBoost | V-code |
-| R10 | CWD-relative `artifacts/` path | V-code |
+| R10 | ~~CWD-relative `artifacts/` path~~ → fixed on `fix/artifact-path-resolution` (uncommitted): `pipeline.ARTIFACTS` resolves from the repo root or `CONTEXTLAB_ARTIFACTS`; `/health` uses it. 12 regression tests run from the repo root and from a temp dir | V-run |
 | R11 | `requirements.txt` omits `torch`, `pydantic` (both arrive transitively: torch 2.15.0, pydantic 2.14.4 [V-run]). **Install and imports verified on 3.11.18 [V-run]**. Whether `datasets` 4.8.5 can still load HotpotQA is **[U]** (no download allowed in M1) | V-run / **U** |
 | R12 | Phi-3 + `transformers<4.56`, fp16 on CPU, ~137 s/query (README claim) | **U** (README claim, not reproduced) |
 | R13 | Validation set is used as XGBoost `eval_set` but never for selection; test set untouched | V-code |
